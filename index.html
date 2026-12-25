@@ -23,7 +23,7 @@
     --sans: "Barlow", "Helvetica Neue", Arial, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 100px; }
   body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   img, video { display: block; max-width: 100%; }
   a { color: inherit; text-decoration: none; }
@@ -31,7 +31,7 @@
   .label { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 18px; }
   h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(40px, 4.8vw, 64px); letter-spacing: -0.02em; line-height: 1.06; }
   section { padding: 88px 0; }
-  .head { display: flex; justify-content: space-between; align-items: end; gap: 40px; flex-wrap: wrap; margin-bottom: 56px; }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 40px; flex-wrap: wrap; margin-bottom: 40px; }
   .head p.sub { color: var(--muted); max-width: 340px; }
 
   /* Header: transparent over the video, solid after scrolling */
@@ -99,7 +99,7 @@
 
   /* Before & after */
   .ba { background: var(--paper-2); }
-  .ba-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 40px; }
+  .ba-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 32px; }
   .ba-job:last-child { grid-column: 1 / -1; max-width: 760px; }
   .cmp { --pos: 50%; }
   .cmp-frame { position: relative; aspect-ratio: 16 / 10; background: #D9DFD3; overflow: hidden; user-select: none; touch-action: pan-y; cursor: ew-resize; }
@@ -116,8 +116,8 @@
   /* On the job */
   .job { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .job figure { overflow: hidden; background: #D9DFD3; }
-  .job img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
-  .job figure:hover img { transform: scale(1.03); }
+  .job img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  
   .job figcaption { font-family: var(--serif); font-weight: 600; font-size: 20px; color: var(--green); padding: 16px 0 0 14px; border-left: 2px solid var(--sage); }
 
   /* Reviews slider */
@@ -162,14 +162,14 @@
   .foot small { color: var(--muted); font-size: 14px; }
 
   /* Scroll reveal */
-  .reveal { opacity: 0; transform: translate3d(0, 16px, 0); transition: opacity .48s ease-out, transform .48s cubic-bezier(.22,.61,.36,1); will-change: opacity, transform; }
-  .reveal.in { opacity: 1; transform: translate3d(0, 0, 0); }
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease-out, transform .6s ease-out; }
+  .reveal.in { opacity: 1; transform: none; }
   .reveal.d1 { transition-delay: .06s; }
   .reveal.d2 { transition-delay: .12s; }
 
   @media (max-width: 960px) {
     .wrap { padding: 0 24px; }
-    section { padding: 68px 0; }
+    section { padding: 64px 0; }
     .why { grid-template-columns: 1fr; gap: 36px; }
     .svc-list { grid-template-columns: 1fr 1fr; }
     .svc-list li:nth-child(3n+1) { border-left: 1px solid var(--line); padding-left: 32px; }
@@ -183,26 +183,23 @@
     .rv-card blockquote { font-size: 19px; }
   }
   @media (max-width: 600px) {
-    .wrap { padding-left: 18px; padding-right: 18px; }
-    .nav-in { height: 72px; gap: 10px; }
-    nav.solid .nav-in { height: 66px; }
-    .brand { flex: 0 0 auto; }
-    .brand img { height: 48px; max-width: 104px; object-fit: contain; }
-    nav.solid .brand img { height: 44px; }
-    .nav-links { display: flex; flex: 1 1 auto; justify-content: flex-end; align-items: center; gap: clamp(7px, 2.2vw, 12px); min-width: 0; }
-    .nav-links a:not(.pill) { display: inline-flex; font-size: clamp(9px, 2.5vw, 11px); letter-spacing: .04em; white-space: nowrap; }
-    .pill { padding: 8px 10px; font-size: 10px; letter-spacing: .06em; white-space: nowrap; }
+    .nav-in { height: 80px; }
+    nav.solid .nav-in { height: 72px; }
+    .brand img { height: 50px; }
+    nav.solid .brand img { height: 42px; }
+    .nav-links a:not(.pill) { font-size: 11px; letter-spacing: 0.08em; }
+    .nav-links { gap: 14px; }
+    .pill { padding: 9px 13px; font-size: 12px; }
     .hero { min-height: 92svh; }
     .hero-text { bottom: 14vh; text-align: left; }
     .hero h1 { font-size: 50px; }
     .hero-sub { font-size: 17px; }
-    .hero-row { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 10px; margin-top: 26px; width: 100%; }
-    .hero-row .btn { width: 100%; min-height: 54px; justify-content: center; padding: 15px 16px; font-size: 12px; text-align: center; }
-    .btn { padding: 15px 20px; font-size: 12px; }
+    .hero-row { flex-direction: column; align-items: stretch; justify-content: center; gap: 14px; width: 100%; max-width: 340px; margin-left: auto; margin-right: auto; }
+    .btn { width: 100%; justify-content: center; text-align: center; padding: 18px 20px; font-size: 13px; }
     .hero::after { background: linear-gradient(0deg, rgba(10,24,14,0.9) 0%, rgba(10,24,14,0.45) 60%, rgba(10,24,14,0.3) 100%); }
-    section { padding: 54px 0; }
+    section { padding: 52px 0; }
     h2 { font-size: 42px; }
-    .head { margin-bottom: 28px; gap: 18px; }
+    .head { margin-bottom: 28px; }
     .svc-list { grid-template-columns: 1fr; }
     .svc-list li { font-size: 23px; padding: 20px 0; }
     .svc-list li:nth-child(n) { border-left: none; padding-left: 0; }
@@ -218,21 +215,9 @@
     .contact-card p { text-align: center; }
     .foot { justify-content: center; text-align: center; }
     .ribbon-track { font-size: 22px; }
-    .why { gap: 26px; padding-top: 28px; }
-    .svc-list li { padding-top: 16px; padding-bottom: 16px; }
-    .ba-list { gap: 34px; }
-    .job { gap: 18px; }
-  }
-  @media (max-width: 360px) {
-    .wrap { padding-left: 12px; padding-right: 12px; }
-    .brand img { height: 42px; max-width: 88px; }
-    nav.solid .brand img { height: 40px; }
-    .nav-links { gap: 6px; }
-    .nav-links a:not(.pill) { font-size: 9px; letter-spacing: .02em; }
-    .pill { padding: 7px 8px; font-size: 9px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important;
+    *, *::before, *::after { animation: none !important; transition: none !important; }
     .reveal { opacity: 1; transform: none; }
     .hero h1 .ln > span { transform: none; }
     .hero-sub, .hero-row { opacity: 1; }
@@ -528,13 +513,8 @@ I’ve also used Kyle when I had a tree fall across my driveway due to a storm a
     items.forEach(el => el.classList.add('in'));
   } else {
     const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.06, rootMargin: '0px 0px -6% 0px' });
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -10px 0px' });
     items.forEach(el => io.observe(el));
   }
 
@@ -572,7 +552,20 @@ I’ve also used Kyle when I had a tree fall across my driveway due to a storm a
   track.addEventListener('scroll', syncDots, { passive: true });
   syncDots();
 
-  // Keep crew imagery static while scrolling for a smoother, more stable experience.
+  // Gentle parallax on the crew photos while scrolling
+  if (!reduce) {
+    const figs = [...document.querySelectorAll('.job img')];
+    const par = () => {
+      figs.forEach(img => {
+        const r = img.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        const p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+        img.style.transform = `translate3d(0, ${p * -4}%, 0) scale(1.04)`;
+      });
+    };
+    
+
+  }
 
   const v = document.querySelector('.hero video');
   if (v) { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
